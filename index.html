@@ -1,0 +1,1656 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oficina 87 - Reparos em Casa</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            cobalt: '#2563EB',
+            amberAccent: '#D97706',
+            emeraldAccent: '#059669'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-main: #0F172A;
+      --text-soft: #475569;
+      --border-hair: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-card: 0 10px 25px -12px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.05);
+      --shadow-btn: 0 2px 0 #CBD5E1;
+    }
+
+    html.dark {
+      --bg-page: #0B101B;
+      --bg-surface: #111827;
+      --bg-subtle: #1A2334;
+      --text-main: #F8FAFC;
+      --text-soft: #94A3B8;
+      --border-hair: #1E293B;
+      --border-strong: #334155;
+      --shadow-card: 0 14px 30px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      --shadow-btn: 0 2px 0 #05080F;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: radial-gradient(var(--border-hair) 1px, transparent 1px);
+      background-size: 20px 20px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-card.is-open {
+      border-color: #2563EB;
+      box-shadow: 0 14px 30px -12px rgba(37, 99, 235, 0.18), 0 0 0 1px rgba(37, 99, 235, 0.25);
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hair);
+    }
+
+    .btn-modern {
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-modern:active {
+      transform: translateY(1.5px);
+    }
+
+    /* Acordeão suave */
+    .accordion-shell {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-shell.open {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-body {
+      overflow: hidden;
+    }
+
+    /* Hotspots clicáveis nos SVGs */
+    .hotspot-node {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-node:hover {
+      transform: scale(1.12);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-6 px-0 sm:px-4">
+
+  <!-- Container Principal Mobile-First -->
+  <div class="w-full max-w-[476px] min-h-screen sm:min-h-[860px] bg-[var(--bg-page)] sm:border sm:border-[var(--border-hair)] sm:rounded-[28px] sm:shadow-2xl flex flex-col overflow-x-hidden">
+
+    <!-- 1. Cabeçalho Moderno -->
+    <header class="sticky top-0 z-30 bg-[var(--bg-surface)]/95 backdrop-blur-md border-b border-[var(--border-hair)] px-4 pt-4 pb-3.5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-600/12 text-blue-600 dark:text-blue-400 border border-blue-600/25">
+              Guia Interativo &amp; IA
+            </span>
+            <span class="font-mono text-[10px] text-[var(--text-soft)]">
+              Padrão BR
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[var(--text-main)] leading-snug mt-1.5">
+            Oficina 87 - Reparos em Casa
+          </h1>
+        </div>
+
+        <!-- Botão Alternância de Tema Claro / Escuro -->
+        <button type="button" id="theme-toggle-btn" onclick="toggleColorTheme()" aria-label="Alternar tema claro ou escuro" title="Alternar Tema Claro / Escuro"
+          class="btn-modern w-10 h-10 rounded-xl surface-subtle hover:border-blue-500/50 flex items-center justify-center text-[var(--text-main)] shrink-0">
+          <i id="theme-toggle-icon" data-lucide="moon" class="w-4 h-4 text-amberAccent"></i>
+        </button>
+      </div>
+
+      <!-- Resumo Visual de Progresso Global -->
+      <div class="mt-3 surface-subtle rounded-2xl p-3">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="font-mono text-[11px] font-semibold text-[var(--text-soft)] uppercase tracking-wide">
+            Progresso Geral das Etapas
+          </span>
+          <span id="global-progress-text" class="font-mono text-xs font-bold text-emeraldAccent dark:text-emerald-400">
+            0 / 0 concluídas (0%)
+          </span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div id="global-progress-fill" class="h-full bg-gradient-to-r from-blue-600 via-emerald-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 2. Barra de Navegação Rápida / Filtros por Categoria -->
+      <nav aria-label="Filtros de categoria" class="flex items-center gap-1.5 mt-3 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" onclick="setFilterCategory('todos')" data-filter="todos"
+          class="filter-chip btn-modern px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-blue-600 text-white shadow-sm whitespace-nowrap">
+          Todos
+        </button>
+        <button type="button" onclick="setFilterCategory('eletrica')" data-filter="eletrica"
+          class="filter-chip btn-modern px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold surface-subtle text-[var(--text-main)] hover:border-blue-500/40 whitespace-nowrap flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amberAccent"></span>
+          <span>Elétrica</span>
+        </button>
+        <button type="button" onclick="setFilterCategory('hidraulica')" data-filter="hidraulica"
+          class="filter-chip btn-modern px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold surface-subtle text-[var(--text-main)] hover:border-blue-500/40 whitespace-nowrap flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+          <span>Hidráulica</span>
+        </button>
+        <button type="button" onclick="openAiDiagnosticModal(null, false)"
+          class="btn-modern px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-amberAccent/15 text-amber-700 dark:text-amber-400 border border-amberAccent/35 hover:bg-amberAccent/25 whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+          <span>Inspecionar com IA</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Cartão de Acesso Rápido à Câmera + IA -->
+    <section class="px-4 pt-3.5 pb-1">
+      <div class="surface-card rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/12 dark:bg-blue-500/15 border border-blue-600/25 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
+              <i data-lucide="scan-line" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                Câmera do Celular + Diagnóstico IA
+              </div>
+              <h2 class="text-sm sm:text-[15px] font-bold text-[var(--text-main)] leading-snug mt-0.5">
+                Tire uma foto e receba orientação passo a passo
+              </h2>
+              <p class="text-xs text-[var(--text-soft)] leading-relaxed mt-0.5">
+                Fotografe tomadas, lâmpadas, fios ou encanações para identificar riscos e ver como reparar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="openAiDiagnosticModal(null, true)"
+            class="btn-modern py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+            <span>Abrir Câmera</span>
+          </button>
+          <button type="button" onclick="openAiDiagnosticModal(null, false)"
+            class="btn-modern py-2.5 px-3 rounded-xl surface-subtle hover:border-blue-500/40 text-[var(--text-main)] font-mono text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i data-lucide="image-plus" class="w-3.5 h-3.5 text-emeraldAccent dark:text-emerald-400"></i>
+            <span>Foto ou Dúvida</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Guias Expansivos (Acordeões Suaves) -->
+    <main id="guides-accordion-list" class="flex-1 px-4 py-3 space-y-3.5">
+      <!-- Renderizado dinamicamente -->
+    </main>
+
+    <!-- Rodapé Limpo -->
+    <footer class="px-4 py-4 mt-2 border-t border-[var(--border-hair)] bg-[var(--bg-surface)] text-center space-y-1">
+      <p class="font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+        Segurança em primeiro lugar: desligue o disjuntor ou feche o registro antes de iniciar.
+      </p>
+      <p class="text-xs text-[var(--text-soft)]">
+        Oficina 87 - Reparos em Casa • Progresso salvo automaticamente no navegador.
+      </p>
+    </footer>
+
+    <!-- ======================================================================
+         MODAL: CÂMERA DO CELULAR + DIAGNÓSTICO POR IA
+         ====================================================================== -->
+    <div id="ai-diagnostic-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="handleAiModalBackdropClick(event)">
+      <div class="w-full max-w-[472px] max-h-[92vh] surface-card rounded-t-[26px] sm:rounded-[26px] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+        <div class="sm:hidden w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mt-2.5"></div>
+
+        <!-- Cabeçalho Modal -->
+        <div class="px-4 py-3.5 border-b border-[var(--border-hair)] flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div id="ai-modal-subtitle" class="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">
+              Câmera + Inteligência Artificial
+            </div>
+            <h2 class="text-base font-extrabold text-[var(--text-main)] leading-tight">
+              Inspecionar Reparo com IA
+            </h2>
+          </div>
+          <button type="button" onclick="closeAiDiagnosticModal()" aria-label="Fechar janela de inspeção com IA"
+            class="btn-modern w-8 h-8 rounded-xl surface-subtle flex items-center justify-center text-[var(--text-main)] shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Corpo Rolável -->
+        <div class="p-4 overflow-y-auto space-y-3.5">
+
+          <!-- Chave Gemini API Opcional -->
+          <div class="rounded-2xl surface-subtle p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="gemini-key-field" class="font-mono text-[11px] font-semibold text-[var(--text-main)]">
+                Chave da API Gemini (Opcional)
+              </label>
+              <span id="ai-mode-badge" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-600/30">
+                Diagnóstico Local Pronto
+              </span>
+            </div>
+            <div class="flex gap-1.5">
+              <input
+                type="password"
+                id="gemini-key-field"
+                oninput="handleGeminiKeyInput(this.value)"
+                placeholder="Cole sua chave Gemini (AIza...) ou deixe em branco"
+                class="flex-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-3 py-2 font-mono text-xs text-[var(--text-main)] placeholder:text-[var(--text-soft)] focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+              <button type="button" onclick="toggleApiKeyVisibility()" aria-label="Mostrar ou ocultar chave da API"
+                class="btn-modern px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-main)] flex items-center justify-center">
+                <i id="api-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-[11px] text-[var(--text-soft)] leading-relaxed">
+              Sem chave preenchida, o aplicativo gera um diagnóstico técnico estruturado na hora. Com chave Gemini, analisa a foto diretamente com a API.
+            </p>
+          </div>
+
+          <!-- Botões de Câmera e Galeria -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="openDeviceCamera()"
+              class="btn-modern py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-semibold flex items-center justify-center gap-1.5">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>Usar Câmera</span>
+            </button>
+
+            <label class="btn-modern py-2.5 px-3 rounded-xl surface-subtle hover:border-blue-500/40 text-[var(--text-main)] font-mono text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="folder-open" class="w-4 h-4 text-amberAccent"></i>
+              <span>Escolher Foto</span>
+              <input type="file" id="camera-gallery-input" accept="image/*" capture="environment" onchange="handleGallerySelection(event)" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Visualização ao Vivo da Câmera -->
+          <div id="live-camera-container" class="hidden rounded-2xl border border-[var(--border-strong)] bg-slate-950 p-2.5 space-y-2.5">
+            <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-black">
+              <video id="live-camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+              <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-white/15 text-white font-mono text-[10px] font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                <span id="active-camera-label">Câmera Traseira</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="capturePhotoFrame()"
+                class="btn-modern py-2 px-2.5 rounded-xl bg-emeraldAccent hover:bg-emerald-700 text-white font-mono text-xs font-semibold flex items-center justify-center gap-1">
+                <i data-lucide="aperture" class="w-3.5 h-3.5"></i>
+                <span>Tirar Foto</span>
+              </button>
+              <button type="button" onclick="switchCameraFacing()"
+                class="btn-modern py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-mono text-xs font-semibold flex items-center justify-center gap-1">
+                <i data-lucide="switch-camera" class="w-3.5 h-3.5"></i>
+                <span>Virar</span>
+              </button>
+              <button type="button" onclick="stopDeviceCamera()"
+                class="btn-modern py-2 px-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-mono text-xs font-semibold">
+                Fechar
+              </button>
+            </div>
+          </div>
+
+          <canvas id="photo-capture-canvas" class="hidden"></canvas>
+
+          <!-- Pré-visualização da Foto Capturada ou Enviada -->
+          <div id="captured-image-preview-box" class="hidden rounded-2xl surface-subtle p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold uppercase text-emeraldAccent dark:text-emerald-400 flex items-center gap-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                Foto Carregada
+              </span>
+              <button type="button" onclick="clearCapturedPhoto()" class="font-mono text-[11px] font-semibold text-red-600 dark:text-red-400 hover:underline">
+                Remover foto
+              </button>
+            </div>
+            <img id="captured-image-el" src="" alt="Imagem selecionada para diagnóstico de reparo" class="w-full max-h-52 object-contain rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hair)]" />
+          </div>
+
+          <!-- Campo de Contexto / Dúvida -->
+          <div>
+            <label for="ai-context-textarea" class="block font-mono text-[11px] font-semibold text-[var(--text-main)] mb-1">
+              O que você precisa reparar? (Opcional)
+            </label>
+            <textarea
+              id="ai-context-textarea"
+              rows="2"
+              placeholder="Ex: tomada frouxa, lâmpada não acende, fio desencapado, torneira pingando..."
+              class="w-full rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] p-3 text-xs sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-soft)] focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Botão Principal de Análise -->
+          <button type="button" id="run-diagnostic-btn" onclick="runAiDiagnosis()"
+            class="btn-modern w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-sans text-sm font-bold flex items-center justify-center gap-2 shadow-md shadow-blue-600/20">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span id="run-diagnostic-label">Gerar Diagnóstico e Passo a Passo</span>
+          </button>
+
+          <!-- Mensagem de Erro -->
+          <div id="ai-error-alert" class="hidden rounded-xl bg-red-600/10 border border-red-600/35 p-3 text-xs font-medium text-red-700 dark:text-red-300"></div>
+
+          <!-- Resultado Estruturado da IA -->
+          <div id="ai-result-panel" class="hidden rounded-2xl surface-subtle p-4 space-y-3 border border-blue-600/30">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-hair)]">
+              <span class="font-mono text-xs font-bold uppercase text-[var(--text-main)]">
+                Resultado do Diagnóstico
+              </span>
+              <span id="ai-result-risk-pill" class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amberAccent/15 text-amber-700 dark:text-amber-400 border border-amberAccent/35">
+                Atenção
+              </span>
+            </div>
+
+            <div>
+              <div class="font-mono text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">
+                Diagnóstico
+              </div>
+              <p id="ai-result-diagnosis" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed mt-0.5"></p>
+            </div>
+
+            <div class="rounded-xl bg-amberAccent/10 border border-amberAccent/35 p-3">
+              <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">
+                Segurança Antes de Começar
+              </div>
+              <p id="ai-result-safety" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed mt-0.5"></p>
+            </div>
+
+            <div>
+              <div class="font-mono text-[10px] font-bold uppercase text-emeraldAccent dark:text-emerald-400">
+                Passo a Passo Sugerido
+              </div>
+              <ol id="ai-result-steps" class="text-xs sm:text-sm text-[var(--text-main)] list-decimal list-inside space-y-1.5 mt-1 leading-relaxed"></ol>
+            </div>
+
+            <button type="button" onclick="addAiStepsToChecklist()"
+              class="btn-modern w-full py-2.5 px-3 rounded-xl bg-emeraldAccent hover:bg-emerald-700 text-white font-mono text-xs font-semibold flex items-center justify-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Adicionar Passos ao Checklist</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL: VISUALIZAÇÃO AMPLIADA DA ILUSTRAÇÃO SVG INTERATIVA
+         ====================================================================== -->
+    <div id="svg-zoom-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="handleZoomModalBackdropClick(event)">
+      <div class="w-full max-w-[472px] surface-card rounded-3xl overflow-hidden" onclick="event.stopPropagation()">
+        <div class="px-4 py-3 border-b border-[var(--border-hair)] flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              Ilustração Interativa Ampliada
+            </div>
+            <h3 id="zoom-modal-heading" class="text-sm sm:text-base font-bold text-[var(--text-main)] truncate">
+              Esquema Técnico
+            </h3>
+          </div>
+          <button type="button" onclick="closeSvgZoomModal()" aria-label="Fechar visualização ampliada"
+            class="btn-modern w-8 h-8 rounded-xl surface-subtle flex items-center justify-center text-[var(--text-main)] shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="zoom-modal-content" class="p-4 space-y-3"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. ESTADO E PERSISTÊNCIA EM LOCALSTORAGE
+       ======================================================================== */
+    const STORAGE_KEY = 'oficina87_reparos_em_casa_v1';
+
+    const appState = {
+      theme: 'light',
+      category: 'todos',
+      expandedGuideId: 'tomada-nbr',
+      geminiApiKey: '',
+      checkedSteps: {}, // { [guideId]: number[] }
+      customChecklist: [], // { id: string, title: string, steps: string[], done: number[] }
+      selectedSpot: {}, // { [guideId]: number }
+      safeSimulation: {} // { [guideId]: boolean }
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.theme === 'dark' || parsed.theme === 'light') {
+          appState.theme = parsed.theme;
+        }
+        if (typeof parsed.geminiApiKey === 'string') {
+          appState.geminiApiKey = parsed.geminiApiKey;
+        }
+        if (parsed.checkedSteps && typeof parsed.checkedSteps === 'object') {
+          appState.checkedSteps = parsed.checkedSteps;
+        }
+        if (Array.isArray(parsed.customChecklist)) {
+          appState.customChecklist = parsed.customChecklist;
+        }
+      } catch (_) {
+        // Ignora erro de leitura do localStorage
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: appState.theme,
+          geminiApiKey: appState.geminiApiKey,
+          checkedSteps: appState.checkedSteps,
+          customChecklist: appState.customChecklist
+        }));
+      } catch (_) {
+        // Ignora erro de escrita do localStorage
+      }
+    }
+
+    function applyColorTheme() {
+      const root = document.documentElement;
+      const icon = document.getElementById('theme-toggle-icon');
+      if (appState.theme === 'dark') {
+        root.classList.add('dark');
+        if (icon) {
+          icon.setAttribute('data-lucide', 'sun');
+          icon.className = 'w-4 h-4 text-amber-400';
+        }
+      } else {
+        root.classList.remove('dark');
+        if (icon) {
+          icon.setAttribute('data-lucide', 'moon');
+          icon.className = 'w-4 h-4 text-slate-700';
+        }
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleColorTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyColorTheme();
+      saveAppState();
+      renderGuidesAccordion();
+    }
+
+    /* ========================================================================
+       2. GUIAS DE REPARO (TOMADA, LÂMPADA/SOQUETE, FIAÇÃO/EMENDA, ENCANAÇÃO)
+       ======================================================================== */
+    const REPAIR_GUIDES = [
+      {
+        id: 'tomada-nbr',
+        stepNumber: '01',
+        category: 'eletrica',
+        categoryLabel: 'Elétrica',
+        difficulty: 'Médio',
+        estimatedTime: '20 min',
+        title: 'Trocar Tomada (Padrão Brasileiro 3 Pinos NBR 14136)',
+        subtitle: 'Identificação correta de Fase, Neutro e Terra, aperto firme nos bornes e montagem segura.',
+        safetyAlert: 'Desligue o disjuntor correspondente no quadro de distribuição e confirme a ausência de tensão com a chave teste antes de encostar nos fios. Bornes frouxos causam aquecimento e risco de curto.',
+        tools: [
+          'Chaves de fenda e Phillips isoladas',
+          'Chave teste de tensão',
+          'Alicate universal isolado',
+          'Tomada nova NBR 14136 (10A ou 20A) e fita isolante'
+        ],
+        steps: [
+          'Desligue o disjuntor do circuito no quadro e teste com a chave teste para garantir que não há energia na tomada.',
+          'Remova o espelho frontal e solte os dois parafusos que fixam o suporte na caixinha embutida na parede.',
+          'Identifique os três condutores: Verde ou Verde/Amarelo = Terra (pino superior/central), Azul-claro = Neutro (N), Vermelho/Preto/Marrom = Fase (L).',
+          'Decape cerca de 8 mm de ponta limpa em cada fio, insira no borne correspondente e aperte bem sem deixar filamentos de cobre expostos.',
+          'Acomode os fios com suavidade na caixinha, parafuse o suporte nivelado, encaixe o espelho e religue o disjuntor para testar.'
+        ],
+        simSafeLabel: 'Simular Disjuntor Desligado (Seguro)',
+        simLiveLabel: 'Simular Disjuntor Ligado (Energizado)',
+        hotspots: [
+          {
+            num: 1,
+            title: 'Terminal Terra (PE)',
+            description: 'Ligado ao fio verde ou verde/amarelo. Atua na proteção contra descargas elétricas na carcaça dos aparelhos.'
+          },
+          {
+            num: 2,
+            title: 'Terminal Neutro (N)',
+            description: 'Ligado ao condutor azul-claro. Completa o retorno do circuito elétrico com segurança.'
+          },
+          {
+            num: 3,
+            title: 'Terminal Fase (L)',
+            description: 'Ligado ao fio vermelho, preto ou marrom. Transporta a tensão ativa do circuito — nunca manuseie com o disjuntor ligado.'
+          }
+        ],
+        renderIllustration: (spot, isSafe, isDark) => {
+          const cardBg = isDark ? '#0F172A' : '#F8FAFC';
+          const plateFill = isDark ? '#1E293B' : '#FFFFFF';
+          const strokeInk = isDark ? '#E2E8F0' : '#0F172A';
+          const gridLine = isDark ? 'rgba(148,163,184,0.08)' : 'rgba(15,23,42,0.05)';
+          const faseColor = isSafe ? '#64748B' : '#D97706';
+
+          return `
+            <svg viewBox="0 0 360 166" class="w-full h-auto rounded-xl border border-[var(--border-hair)] select-none" style="background:${cardBg}">
+              <path d="M0 41.5 H360 M0 83 H360 M0 124.5 H360 M90 0 V166 M180 0 V166 M270 0 V166" stroke="${gridLine}" stroke-width="1"/>
+              <!-- Caixa 4x2 -->
+              <rect x="114" y="16" width="132" height="132" rx="16" fill="${isDark ? '#172033' : '#EEF2F6'}" stroke="${strokeInk}" stroke-width="1.6"/>
+              <!-- Espelho -->
+              <rect x="128" y="24" width="104" height="114" rx="12" fill="${plateFill}" stroke="${strokeInk}" stroke-width="1.5"/>
+              <!-- Nicho padrão NBR 14136 -->
+              <polygon points="156,48 204,48 218,81 204,114 156,114 142,81" fill="${cardBg}" stroke="#2563EB" stroke-width="1.5"/>
+
+              <!-- Terra -->
+              <circle cx="180" cy="60" r="7" fill="#059669" stroke="${strokeInk}" stroke-width="1.4"/>
+              <text x="180" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#059669">TERRA (PE)</text>
+
+              <!-- Neutro -->
+              <circle cx="161" cy="86" r="7" fill="#2563EB" stroke="${strokeInk}" stroke-width="1.4"/>
+              <line x1="104" y1="86" x2="153" y2="86" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="56" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#2563EB">NEUTRO (N)</text>
+
+              <!-- Fase -->
+              <circle cx="199" cy="86" r="7" fill="${faseColor}" stroke="${strokeInk}" stroke-width="1.4"/>
+              <line x1="207" y1="86" x2="256" y2="86" stroke="${faseColor}" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="304" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="${faseColor}">FASE (L)</text>
+
+              <!-- Indicador de segurança -->
+              <rect x="82" y="142" width="196" height="18" rx="6" fill="${isSafe ? 'rgba(5,150,105,0.14)' : 'rgba(217,119,6,0.16)'}"/>
+              <text x="180" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="${isSafe ? '#059669' : '#D97706'}">
+                ${isSafe ? 'DISJUNTOR DESLIGADO • SEGURO PARA TRABALHAR' : 'CIRCUITO ENERGIZADO • DESLIGUE O DISJUNTOR'}
+              </text>
+
+              <!-- Hotspots -->
+              <g class="hotspot-node" onclick="pickHotspot('tomada-nbr', 1)">
+                <circle cx="180" cy="46" r="9.5" fill="${spot === 1 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="180" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">1</text>
+              </g>
+              <g class="hotspot-node" onclick="pickHotspot('tomada-nbr', 2)">
+                <circle cx="144" cy="86" r="9.5" fill="${spot === 2 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="144" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">2</text>
+              </g>
+              <g class="hotspot-node" onclick="pickHotspot('tomada-nbr', 3)">
+                <circle cx="216" cy="86" r="9.5" fill="${spot === 3 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="216" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">3</text>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'lampada-soquete',
+        stepNumber: '02',
+        category: 'eletrica',
+        categoryLabel: 'Elétrica',
+        difficulty: 'Fácil',
+        estimatedTime: '15 min',
+        title: 'Trocar Lâmpada e Soquete',
+        subtitle: 'Desligamento seguro, inspeção do contato central e instalação limpa do bocal.',
+        safetyAlert: 'Desligue o interruptor e o disjuntor de iluminação antes de iniciar. Aguarde o resfriamento da lâmpada e segure sempre pela base, nunca apertando o bulbo.',
+        tools: [
+          'Escada estável ou banqueta firme',
+          'Chave de fenda isolada',
+          'Lâmpada LED compatível e/ou Soquete E27 novo',
+          'Chave teste de tensão'
+        ],
+        steps: [
+          'Desligue o interruptor na parede e baixe o disjuntor correspondente no quadro elétrico.',
+          'Gire a lâmpada antiga no sentido anti-horário segurando pela base até removê-la com segurança.',
+          'Se for trocar o soquete: solte os parafusos dos fios, fixe os condutores no soquete novo com aperto firme e prenda o bocal.',
+          'Se a lâmpada não acender, levante levemente a lingueta metálica no fundo do soquete com a chave de fenda (sem energia).',
+          'Rosqueie a lâmpada nova no sentido horário pela base até encostar firmemente, religue o disjuntor e acenda.'
+        ],
+        simSafeLabel: 'Simular Circuito Desligado (Seguro)',
+        simLiveLabel: 'Simular Circuito Ligado (Energizado)',
+        hotspots: [
+          {
+            num: 1,
+            title: 'Soquete e Bornes',
+            description: 'Recebe os fios do circuito e mantém a pressão de contato na base da lâmpada.'
+          },
+          {
+            num: 2,
+            title: 'Lingueta de Contato Central',
+            description: 'Pequena chapa no fundo do soquete. Se estiver baixa, pode causar falhas ou lâmpada piscando.'
+          },
+          {
+            num: 3,
+            title: 'Base Rosqueável (Segurar Aqui)',
+            description: 'Ponto ideal para girar com firmeza sem exercer pressão lateral sobre o bulbo.'
+          }
+        ],
+        renderIllustration: (spot, isSafe, isDark) => {
+          const cardBg = isDark ? '#0F172A' : '#F8FAFC';
+          const strokeInk = isDark ? '#E2E8F0' : '#0F172A';
+          const gridLine = isDark ? 'rgba(148,163,184,0.08)' : 'rgba(15,23,42,0.05)';
+          const bulbFill = isSafe ? (isDark ? '#1E293B' : '#FFFFFF') : 'rgba(217, 119, 6, 0.24)';
+
+          return `
+            <svg viewBox="0 0 360 166" class="w-full h-auto rounded-xl border border-[var(--border-hair)] select-none" style="background:${cardBg}">
+              <path d="M0 41.5 H360 M0 83 H360 M0 124.5 H360 M90 0 V166 M180 0 V166 M270 0 V166" stroke="${gridLine}" stroke-width="1"/>
+              <!-- Base de teto -->
+              <rect x="64" y="10" width="232" height="8" rx="4" fill="${isDark ? '#1E293B' : '#E2E8F0'}" stroke="${strokeInk}" stroke-width="1.3"/>
+              <!-- Soquete -->
+              <rect x="154" y="18" width="52" height="28" rx="6" fill="${isDark ? '#1E293B' : '#EEF2F6'}" stroke="${strokeInk}" stroke-width="1.6"/>
+              <!-- Lingueta -->
+              <path d="M174 46 L186 50" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Rosca -->
+              <rect x="164" y="54" width="32" height="24" rx="3" fill="${isDark ? '#334155' : '#CBD5E1'}" stroke="${strokeInk}" stroke-width="1.5"/>
+              <line x1="164" y1="61" x2="196" y2="61" stroke="${strokeInk}" stroke-width="1.2"/>
+              <line x1="164" y1="68" x2="196" y2="68" stroke="${strokeInk}" stroke-width="1.2"/>
+              <line x1="164" y1="75" x2="196" y2="75" stroke="${strokeInk}" stroke-width="1.2"/>
+              <!-- Bulbo -->
+              <path d="M160 78 H200 L211 97 C219 119, 206 144, 180 144 C154 144, 141 119, 149 97 Z"
+                fill="${bulbFill}" stroke="#2563EB" stroke-width="2"/>
+
+              <text x="42" y="64" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="${strokeInk}">GIRO HORÁRIO</text>
+              <text x="42" y="75" font-family="JetBrains Mono, monospace" font-size="8" fill="${isDark ? '#94A3B8' : '#475569'}">Encaixa na rosca</text>
+
+              <text x="234" y="110" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#2563EB">APOIO NA BASE</text>
+              <text x="234" y="121" font-family="JetBrains Mono, monospace" font-size="8" fill="${isDark ? '#94A3B8' : '#475569'}">Evita trincas</text>
+
+              <!-- Hotspots -->
+              <g class="hotspot-node" onclick="pickHotspot('lampada-soquete', 1)">
+                <circle cx="136" cy="32" r="9.5" fill="${spot === 1 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="136" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">1</text>
+              </g>
+              <g class="hotspot-node" onclick="pickHotspot('lampada-soquete', 2)">
+                <circle cx="180" cy="48" r="9.5" fill="${spot === 2 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="180" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">2</text>
+              </g>
+              <g class="hotspot-node" onclick="pickHotspot('lampada-soquete', 3)">
+                <circle cx="180" cy="66" r="9.5" fill="${spot === 3 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="180" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">3</text>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'fiacao-emenda',
+        stepNumber: '03',
+        category: 'eletrica',
+        categoryLabel: 'Elétrica',
+        difficulty: 'Médio',
+        estimatedTime: '20 min',
+        title: 'Fiação e Emenda',
+        subtitle: 'Decapagem precisa sem cortar fios, emenda firme e isolação segura.',
+        safetyAlert: 'Desligue o disjuntor e confirme a ausência de tensão antes de decapar ou emendar fios. Nunca deixe cobre desencapado exposto ou emendas frouxas.',
+        tools: [
+          'Alicate desencapador ou universal isolado',
+          'Chave teste de tensão',
+          'Fita isolante de boa qualidade ou conector de emenda',
+          'Fita crepe para identificar condutores'
+        ],
+        steps: [
+          'Desligue o disjuntor do circuito e valide com a chave teste que o cabo está totalmente sem tensão.',
+          'Remova cerca de 1,5 cm da capa isolante com cuidado para não cortar ou romper os filamentos de cobre.',
+          'Alinhe os fios do mesmo condutor, una com firmeza usando o alicate (ou conector apropriado) para evitar mau contato.',
+          'Enrole a fita isolante esticando levemente, cobrindo toda a emenda e avançando cerca de 1,5 cm sobre a capa intacta.',
+          'Acomode a emenda dentro da caixinha sem forçar, religue o disjuntor e teste o circuito.'
+        ],
+        simSafeLabel: 'Simular Fio Desenergizado (Seguro)',
+        simLiveLabel: 'Simular Fio Energizado (Risco)',
+        hotspots: [
+          {
+            num: 1,
+            title: 'Decapagem Limpa (~1,5 cm)',
+            description: 'Retire apenas a capa externa preservando todos os fios de cobre para manter a capacidade elétrica.'
+          },
+          {
+            num: 2,
+            title: 'Emenda Firme / Conector',
+            description: 'Garante contato contínuo sem aquecimento. Emendas frouxas geram resistência e calor.'
+          },
+          {
+            num: 3,
+            title: 'Isolação Sobreposta',
+            description: 'A fita ou conector deve cobrir todo o cobre e avançar sobre o isolamento original do cabo.'
+          }
+        ],
+        renderIllustration: (spot, isSafe, isDark) => {
+          const cardBg = isDark ? '#0F172A' : '#F8FAFC';
+          const strokeInk = isDark ? '#E2E8F0' : '#0F172A';
+          const gridLine = isDark ? 'rgba(148,163,184,0.08)' : 'rgba(15,23,42,0.05)';
+          const copperColor = isSafe ? '#059669' : '#D97706';
+
+          return `
+            <svg viewBox="0 0 360 166" class="w-full h-auto rounded-xl border border-[var(--border-hair)] select-none" style="background:${cardBg}">
+              <path d="M0 41.5 H360 M0 83 H360 M0 124.5 H360 M90 0 V166 M180 0 V166 M270 0 V166" stroke="${gridLine}" stroke-width="1"/>
+              <!-- Cabo esquerdo -->
+              <rect x="24" y="71" width="102" height="18" rx="6" fill="#2563EB" stroke="${strokeInk}" stroke-width="1.5"/>
+              <!-- Condutor central -->
+              <line x1="126" y1="80" x2="234" y2="80" stroke="${copperColor}" stroke-width="4" stroke-linecap="round"/>
+              <!-- Isolamento / Conector -->
+              <rect x="148" y="67" width="64" height="26" rx="7" fill="${isDark ? '#1E293B' : '#EEF2F6'}" stroke="${strokeInk}" stroke-width="1.6"/>
+              <line x1="162" y1="67" x2="162" y2="93" stroke="${strokeInk}" stroke-width="1.2"/>
+              <line x1="198" y1="67" x2="198" y2="93" stroke="${strokeInk}" stroke-width="1.2"/>
+              <!-- Cabo direito -->
+              <rect x="234" y="71" width="102" height="18" rx="6" fill="#2563EB" stroke="${strokeInk}" stroke-width="1.5"/>
+
+              <text x="180" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="${strokeInk}">
+                EMENDA FIRME + ISOLAMENTO SOBREPOSTO
+              </text>
+              <text x="180" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="${isSafe ? '#059669' : '#D97706'}">
+                ${isSafe ? 'CONDUTOR SEM TENSÃO • SEGURO' : 'ATENÇÃO • CABO COM ENERGIA'}
+              </text>
+
+              <!-- Hotspots -->
+              <g class="hotspot-node" onclick="pickHotspot('fiacao-emenda', 1)">
+                <circle cx="84" cy="80" r="9.5" fill="${spot === 1 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="84" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">1</text>
+              </g>
+              <g class="hotspot-node" onclick="pickHotspot('fiacao-emenda', 2)">
+                <circle cx="180" cy="80" r="9.5" fill="${spot === 2 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="180" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">2</text>
+              </g>
+              <g class="hotspot-node" onclick="pickHotspot('fiacao-emenda', 3)">
+                <circle cx="276" cy="80" r="9.5" fill="${spot === 3 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="276" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">3</text>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'encanacao-hidraulica',
+        stepNumber: '04',
+        category: 'hidraulica',
+        categoryLabel: 'Hidráulica',
+        difficulty: 'Fácil',
+        estimatedTime: '25 min',
+        title: 'Encanação',
+        subtitle: 'Fechamento de registro, troca de vedação ou sifão e teste de vazamento.',
+        safetyAlert: 'Feche o registro antes de soltar torneiras, engates ou sifões e tenha um balde por perto. Nunca misture produtos químicos em ralos ou pias.',
+        tools: [
+          'Chave inglesa ajustável (com pano para proteger)',
+          'Fita veda-rosca (PTFE)',
+          'Vedação / Torneira / Sifão novo',
+          'Balde e pano seco'
+        ],
+        steps: [
+          'Feche o registro do ponto ou o registro geral e abra a torneira para escoar a água acumulada na tubulação.',
+          'Posicione o balde embaixo e remova a peça antiga (use chave inglesa com pano em roscas metálicas ou apenas as mãos em porcas plásticas do sifão).',
+          'Limpe resíduos de fita antiga, sujeira ou detritos e confira se o anel de vedação está íntegro.',
+          'Em roscas hidráulicas, enrole de 5 a 7 voltas de fita veda-rosca no sentido do aperto (horário) para não desenrolar.',
+          'Monte a peça com firmeza adequada, abra o registro gradualmente e observe por alguns instantes para confirmar que não há vazamento.'
+        ],
+        simSafeLabel: 'Simular Registro Fechado (Sem Fluxo)',
+        simLiveLabel: 'Simular Registro Aberto (Água Ativa)',
+        hotspots: [
+          {
+            num: 1,
+            title: 'Registro e Alívio de Pressão',
+            description: 'Fechar o registro impede jatos de água ao soltar a torneira ou conexão.'
+          },
+          {
+            num: 2,
+            title: 'Rosca com Fita Veda-Rosca',
+            description: 'Aplica-se 5 a 7 voltas de fita PTFE no sentido do aperto para vedar as micro-folgas da rosca.'
+          },
+          {
+            num: 3,
+            title: 'Teste de Vazamento',
+            description: 'Após montar, abra o registro devagar e verifique juntas e bica com papel ou pano seco.'
+          }
+        ],
+        renderIllustration: (spot, isSafe, isDark) => {
+          const cardBg = isDark ? '#0F172A' : '#F8FAFC';
+          const strokeInk = isDark ? '#E2E8F0' : '#0F172A';
+          const gridLine = isDark ? 'rgba(148,163,184,0.08)' : 'rgba(15,23,42,0.05)';
+
+          return `
+            <svg viewBox="0 0 360 166" class="w-full h-auto rounded-xl border border-[var(--border-hair)] select-none" style="background:${cardBg}">
+              <path d="M0 41.5 H360 M0 83 H360 M0 124.5 H360 M90 0 V166 M180 0 V166 M270 0 V166" stroke="${gridLine}" stroke-width="1"/>
+              <!-- Parede -->
+              <rect x="20" y="22" width="28" height="122" rx="5" fill="${isDark ? '#1E293B' : '#E2E8F0'}" stroke="${strokeInk}" stroke-width="1.5"/>
+              <!-- Tubulação e Torneira -->
+              <path d="M48 76 H134 V56 H182 V76 H214 Q238 76 238 104 H220 Q220 90 206 90 H48 Z"
+                fill="${isDark ? '#172033' : '#FFFFFF'}" stroke="${strokeInk}" stroke-width="1.7"/>
+              <!-- Manopla -->
+              <rect x="138" y="42" width="40" height="11" rx="4" fill="#2563EB" stroke="${strokeInk}" stroke-width="1.4"/>
+
+              ${isSafe
+                ? `<rect x="184" y="128" width="144" height="18" rx="6" fill="rgba(5,150,105,0.14)"/>
+                   <text x="256" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#059669">REGISTRO FECHADO • SEM VAZAR</text>`
+                : `<line x1="229" y1="112" x2="229" y2="142" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="3,2"/>
+                   <rect x="184" y="128" width="152" height="18" rx="6" fill="rgba(37,99,235,0.14)"/>
+                   <text x="260" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#2563EB">TESTE ATIVO • CONFERIR JUNTAS</text>`
+              }
+
+              <text x="108" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#2563EB">VEDA-ROSCA (5–7 VOLTAS)</text>
+
+              <!-- Hotspots -->
+              <g class="hotspot-node" onclick="pickHotspot('encanacao-hidraulica', 1)">
+                <circle cx="64" cy="64" r="9.5" fill="${spot === 1 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="64" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">1</text>
+              </g>
+              <g class="hotspot-node" onclick="pickHotspot('encanacao-hidraulica', 2)">
+                <circle cx="158" cy="50" r="9.5" fill="${spot === 2 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="158" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">2</text>
+              </g>
+              <g class="hotspot-node" onclick="pickHotspot('encanacao-hidraulica', 3)">
+                <circle cx="229" cy="102" r="9.5" fill="${spot === 3 ? '#2563EB' : strokeInk}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="229" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">3</text>
+              </g>
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    /* ========================================================================
+       3. RENDERIZAÇÃO DOS ACORDEÕES E PROGRESSO GLOBAL
+       ======================================================================== */
+    function ensureGuideState() {
+      REPAIR_GUIDES.forEach(guide => {
+        if (!Array.isArray(appState.checkedSteps[guide.id])) {
+          appState.checkedSteps[guide.id] = [];
+        }
+        if (typeof appState.selectedSpot[guide.id] !== 'number') {
+          appState.selectedSpot[guide.id] = 1;
+        }
+        if (typeof appState.safeSimulation[guide.id] !== 'boolean') {
+          appState.safeSimulation[guide.id] = true;
+        }
+      });
+    }
+
+    function updateGlobalProgress() {
+      let total = 0;
+      let done = 0;
+
+      REPAIR_GUIDES.forEach(guide => {
+        total += guide.steps.length;
+        done += (appState.checkedSteps[guide.id] || []).length;
+      });
+
+      appState.customChecklist.forEach(item => {
+        total += item.steps.length;
+        done += (item.done || []).length;
+      });
+
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('global-progress-text').textContent = `${done} / ${total} concluídas (${pct}%)`;
+      document.getElementById('global-progress-fill').style.width = `${pct}%`;
+    }
+
+    function renderGuidesAccordion() {
+      ensureGuideState();
+      updateGlobalProgress();
+
+      const container = document.getElementById('guides-accordion-list');
+      const isDark = appState.theme === 'dark';
+
+      const visibleGuides = REPAIR_GUIDES.filter(guide => {
+        if (appState.category === 'todos') return true;
+        return guide.category === appState.category;
+      });
+
+      const guidesMarkup = visibleGuides.map(guide => {
+        const isOpen = appState.expandedGuideId === guide.id;
+        const doneArr = appState.checkedSteps[guide.id] || [];
+        const pct = Math.round((doneArr.length / guide.steps.length) * 100);
+        const spotNum = appState.selectedSpot[guide.id] || 1;
+        const isSafe = appState.safeSimulation[guide.id];
+        const activeSpot = guide.hotspots.find(h => h.num === spotNum) || guide.hotspots[0];
+
+        const catBadgeStyle = guide.category === 'eletrica'
+          ? 'bg-amberAccent/12 text-amber-700 dark:text-amber-400 border-amberAccent/30'
+          : 'bg-blue-600/12 text-blue-700 dark:text-blue-400 border-blue-600/30';
+
+        return `
+          <article class="surface-card rounded-2xl overflow-hidden ${isOpen ? 'is-open' : ''}">
+            <!-- Cabeçalho Expansível -->
+            <button type="button" onclick="toggleGuideAccordion('${guide.id}')" aria-expanded="${isOpen}"
+              class="w-full p-4 text-left flex items-start justify-between gap-3 ${isOpen ? 'border-b border-[var(--border-hair)] bg-[var(--bg-subtle)]/45' : 'hover:bg-[var(--bg-subtle)]/35'}">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md surface-subtle text-[var(--text-soft)]">
+                    #${guide.stepNumber}
+                  </span>
+                  <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md border ${catBadgeStyle}">
+                    ${guide.categoryLabel}
+                  </span>
+                  <span class="font-mono text-[10px] text-[var(--text-soft)]">
+                    ${guide.difficulty} • ${guide.estimatedTime}
+                  </span>
+                </div>
+
+                <h2 class="text-base sm:text-[17px] font-bold text-[var(--text-main)] leading-snug">
+                  ${guide.title}
+                </h2>
+                <p class="text-xs sm:text-sm text-[var(--text-soft)] leading-relaxed mt-1">
+                  ${guide.subtitle}
+                </p>
+
+                <!-- Mini barra de progresso do guia -->
+                <div class="mt-2.5 flex items-center gap-2.5">
+                  <div class="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-blue-600 dark:bg-blue-500 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+                  </div>
+                  <span class="font-mono text-[11px] font-semibold text-[var(--text-soft)]">
+                    ${doneArr.length}/${guide.steps.length}
+                  </span>
+                </div>
+              </div>
+
+              <div class="w-8 h-8 rounded-xl surface-subtle flex items-center justify-center text-[var(--text-main)] shrink-0 mt-0.5">
+                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-600 dark:text-blue-400' : ''}"></i>
+              </div>
+            </button>
+
+            <!-- Conteúdo Expansível -->
+            <div class="accordion-shell ${isOpen ? 'open' : ''}">
+              <div class="accordion-body">
+                <div class="p-4 space-y-4">
+
+                  <!-- Destaque de Segurança -->
+                  <div class="rounded-xl bg-amberAccent/10 border border-amberAccent/35 p-3.5">
+                    <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400 mb-1">
+                      <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+                      <span>Segurança Essencial</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
+                      ${guide.safetyAlert}
+                    </p>
+                  </div>
+
+                  <!-- Ilustração Técnica SVG Interativa -->
+                  <div class="rounded-2xl surface-subtle p-3 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">
+                        Ilustração Interativa • Pontos 1 a 3
+                      </span>
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="openSvgZoomModal('${guide.id}')"
+                          class="btn-modern px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hair)] font-mono text-[10px] font-semibold text-[var(--text-main)] flex items-center gap-1">
+                          <i data-lucide="maximize-2" class="w-3 h-3 text-blue-600 dark:text-blue-400"></i>
+                          <span>Ampliar</span>
+                        </button>
+                        <button type="button" onclick="openAiDiagnosticModal('${guide.id}', false)"
+                          class="btn-modern px-2.5 py-1 rounded-lg bg-blue-600 text-white font-mono text-[10px] font-semibold flex items-center gap-1">
+                          <i data-lucide="camera" class="w-3 h-3"></i>
+                          <span>Foto IA</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Botão Simular Teste / Segurança -->
+                    <button type="button" onclick="toggleSafetySim('${guide.id}')"
+                      class="btn-modern w-full py-2 px-3 rounded-xl font-mono text-[11px] font-semibold flex items-center justify-between gap-2 ${isSafe
+                        ? 'bg-emeraldAccent hover:bg-emerald-700 text-white'
+                        : 'bg-amberAccent hover:bg-amber-600 text-white'}">
+                      <span class="flex items-center gap-1.5">
+                        <i data-lucide="${isSafe ? 'shield-check' : 'zap'}" class="w-3.5 h-3.5"></i>
+                        <span>${isSafe ? guide.simSafeLabel : guide.simLiveLabel}</span>
+                      </span>
+                      <span class="text-[10px] underline">Simular Teste</span>
+                    </button>
+
+                    <!-- SVG -->
+                    <div>${guide.renderIllustration(spotNum, isSafe, isDark)}</div>
+
+                    <!-- Seletor de Hotspots + Painel Explicativo Detalhado -->
+                    <div class="space-y-2 pt-0.5">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        ${guide.hotspots.map(h => `
+                          <button type="button" onclick="pickHotspot('${guide.id}', ${h.num})"
+                            class="btn-modern px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold ${spotNum === h.num
+                              ? 'bg-blue-600 text-white'
+                              : 'bg-[var(--bg-surface)] border border-[var(--border-hair)] text-[var(--text-main)]'}">
+                            ${h.num}. ${h.title.split(' ')[0]}
+                          </button>
+                        `).join('')}
+                      </div>
+
+                      <div class="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hair)] p-3">
+                        <div class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">
+                          ${activeSpot.num}. ${activeSpot.title}
+                        </div>
+                        <p class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed mt-1">
+                          ${activeSpot.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Ferramentas Necessárias em Pílulas Limpas -->
+                  <div>
+                    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)] mb-2">
+                      Ferramentas Necessárias
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${guide.tools.map(tool => `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full surface-subtle text-xs font-medium text-[var(--text-main)]">
+                          <i data-lucide="wrench" class="w-3 h-3 text-blue-600 dark:text-blue-400 shrink-0"></i>
+                          <span>${tool}</span>
+                        </span>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <!-- Checklist Interativo Passo a Passo -->
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">
+                        Checklist Passo a Passo
+                      </span>
+                      <span class="font-mono text-xs font-bold text-emeraldAccent dark:text-emerald-400">
+                        ${pct}%
+                      </span>
+                    </div>
+
+                    ${guide.steps.map((stepText, idx) => {
+                      const isDone = doneArr.includes(idx);
+                      return `
+                        <button type="button" onclick="toggleGuideStep('${guide.id}', ${idx})"
+                          class="btn-modern w-full p-3 rounded-xl text-left flex items-start gap-3 border transition-colors ${isDone
+                            ? 'bg-emerald-600/10 border-emerald-600/40'
+                            : 'bg-[var(--bg-surface)] border-[var(--border-hair)] hover:border-blue-500/40'}">
+                          <span class="w-5 h-5 rounded-md font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${isDone
+                            ? 'bg-emeraldAccent text-white'
+                            : 'surface-subtle text-[var(--text-main)]'}">
+                            ${isDone ? '✓' : idx + 1}
+                          </span>
+                          <span class="text-xs sm:text-sm leading-relaxed ${isDone ? 'line-through text-[var(--text-soft)]' : 'text-[var(--text-main)]'}">
+                            ${stepText}
+                          </span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Etapas adicionadas pela IA
+      const customMarkup = appState.customChecklist.map(task => `
+        <article class="surface-card rounded-2xl p-4 space-y-2.5 border-emerald-600/50">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-400">
+              Checklist Gerado com IA
+            </span>
+            <button type="button" onclick="deleteCustomChecklistItem('${task.id}')" class="font-mono text-[11px] font-semibold text-red-600 dark:text-red-400 hover:underline">
+              Excluir
+            </button>
+          </div>
+          <h3 class="text-sm sm:text-base font-bold text-[var(--text-main)]">${task.title}</h3>
+          <div class="space-y-1.5">
+            ${task.steps.map((st, idx) => {
+              const isChecked = (task.done || []).includes(idx);
+              return `
+                <button type="button" onclick="toggleCustomChecklistStep('${task.id}', ${idx})"
+                  class="btn-modern w-full p-2.5 rounded-xl text-left flex items-start gap-2.5 border ${isChecked ? 'bg-emerald-600/10 border-emerald-600/40' : 'bg-[var(--bg-surface)] border-[var(--border-hair)]'}">
+                  <span class="w-5 h-5 rounded-md font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${isChecked ? 'bg-emeraldAccent text-white' : 'surface-subtle'}">
+                    ${isChecked ? '✓' : idx + 1}
+                  </span>
+                  <span class="text-xs sm:text-sm leading-relaxed ${isChecked ? 'line-through text-[var(--text-soft)]' : 'text-[var(--text-main)]'}">${st}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      container.innerHTML = guidesMarkup + customMarkup;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /* ========================================================================
+       4. INTERAÇÕES DOS GUIAS E CHECKLIST
+       ======================================================================== */
+    function setFilterCategory(cat) {
+      appState.category = cat;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.dataset.filter === cat;
+        btn.className = active
+          ? 'filter-chip btn-modern px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-blue-600 text-white shadow-sm whitespace-nowrap'
+          : 'filter-chip btn-modern px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold surface-subtle text-[var(--text-main)] hover:border-blue-500/40 whitespace-nowrap flex items-center gap-1.5';
+      });
+      renderGuidesAccordion();
+    }
+
+    function toggleGuideAccordion(guideId) {
+      appState.expandedGuideId = appState.expandedGuideId === guideId ? null : guideId;
+      renderGuidesAccordion();
+    }
+
+    function pickHotspot(guideId, spotNumber) {
+      appState.selectedSpot[guideId] = spotNumber;
+      renderGuidesAccordion();
+      const zoomBox = document.getElementById('zoom-modal-content');
+      if (!document.getElementById('svg-zoom-modal').classList.contains('hidden') && zoomBox.dataset.guideId === guideId) {
+        renderZoomModalBody(guideId);
+      }
+    }
+
+    function toggleSafetySim(guideId) {
+      appState.safeSimulation[guideId] = !appState.safeSimulation[guideId];
+      renderGuidesAccordion();
+      const zoomBox = document.getElementById('zoom-modal-content');
+      if (!document.getElementById('svg-zoom-modal').classList.contains('hidden') && zoomBox.dataset.guideId === guideId) {
+        renderZoomModalBody(guideId);
+      }
+    }
+
+    function toggleGuideStep(guideId, stepIdx) {
+      if (!Array.isArray(appState.checkedSteps[guideId])) {
+        appState.checkedSteps[guideId] = [];
+      }
+      const list = appState.checkedSteps[guideId];
+      const pos = list.indexOf(stepIdx);
+      if (pos > -1) list.splice(pos, 1);
+      else list.push(stepIdx);
+      saveAppState();
+      renderGuidesAccordion();
+    }
+
+    function toggleCustomChecklistStep(taskId, stepIdx) {
+      const task = appState.customChecklist.find(t => t.id === taskId);
+      if (!task) return;
+      if (!Array.isArray(task.done)) task.done = [];
+      const pos = task.done.indexOf(stepIdx);
+      if (pos > -1) task.done.splice(pos, 1);
+      else task.done.push(stepIdx);
+      saveAppState();
+      renderGuidesAccordion();
+    }
+
+    function deleteCustomChecklistItem(taskId) {
+      appState.customChecklist = appState.customChecklist.filter(t => t.id !== taskId);
+      saveAppState();
+      renderGuidesAccordion();
+    }
+
+    /* ========================================================================
+       5. MODAL DE ZOOM DA ILUSTRAÇÃO SVG
+       ======================================================================== */
+    function openSvgZoomModal(guideId) {
+      const guide = REPAIR_GUIDES.find(g => g.id === guideId);
+      if (!guide) return;
+      document.getElementById('zoom-modal-heading').textContent = guide.title;
+      const content = document.getElementById('zoom-modal-content');
+      content.dataset.guideId = guideId;
+      renderZoomModalBody(guideId);
+      document.getElementById('svg-zoom-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderZoomModalBody(guideId) {
+      const guide = REPAIR_GUIDES.find(g => g.id === guideId);
+      if (!guide) return;
+      const spotNum = appState.selectedSpot[guideId] || 1;
+      const isSafe = appState.safeSimulation[guideId];
+      const isDark = appState.theme === 'dark';
+      const activeSpot = guide.hotspots.find(h => h.num === spotNum) || guide.hotspots[0];
+
+      document.getElementById('zoom-modal-content').innerHTML = `
+        <button type="button" onclick="toggleSafetySim('${guide.id}')"
+          class="btn-modern w-full py-2 px-3 rounded-xl font-mono text-xs font-semibold flex items-center justify-between ${isSafe
+            ? 'bg-emeraldAccent text-white'
+            : 'bg-amberAccent text-white'}">
+          <span>${isSafe ? guide.simSafeLabel : guide.simLiveLabel}</span>
+          <span class="text-[10px] underline">Simular Teste</span>
+        </button>
+        <div>${guide.renderIllustration(spotNum, isSafe, isDark)}</div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${guide.hotspots.map(h => `
+            <button type="button" onclick="pickHotspot('${guide.id}', ${h.num})"
+              class="btn-modern px-2.5 py-1 rounded-lg font-mono text-xs font-semibold ${spotNum === h.num
+                ? 'bg-blue-600 text-white'
+                : 'surface-subtle text-[var(--text-main)]'}">
+              ${h.num}. ${h.title.split(' ')[0]}
+            </button>
+          `).join('')}
+        </div>
+        <div class="rounded-xl surface-subtle p-3">
+          <div class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">
+            ${activeSpot.num}. ${activeSpot.title}
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed mt-1">
+            ${activeSpot.description}
+          </p>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSvgZoomModal() {
+      document.getElementById('svg-zoom-modal').classList.add('hidden');
+    }
+
+    function handleZoomModalBackdropClick(e) {
+      if (e.target.id === 'svg-zoom-modal') closeSvgZoomModal();
+    }
+
+    /* ========================================================================
+       6. CÂMERA DO CELULAR + DIAGNÓSTICO POR IA (GEMINI API & LOCAL)
+       ======================================================================== */
+    let mediaStream = null;
+    let cameraFacing = 'environment';
+    let photoBase64 = null;
+    let photoMimeType = 'image/jpeg';
+    let modalGuideId = null;
+    let latestAiGuidanceObj = null;
+
+    function openAiDiagnosticModal(guideId = null, autoOpenCam = false) {
+      modalGuideId = guideId;
+      const subEl = document.getElementById('ai-modal-subtitle');
+      if (guideId) {
+        const g = REPAIR_GUIDES.find(item => item.id === guideId);
+        subEl.textContent = g ? `Guia: ${g.title}` : 'Câmera + Inteligência Artificial';
+      } else {
+        subEl.textContent = 'Câmera + Inteligência Artificial';
+      }
+
+      hideAiErrorAlert();
+      document.getElementById('ai-diagnostic-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+
+      if (autoOpenCam) {
+        openDeviceCamera();
+      }
+    }
+
+    function closeAiDiagnosticModal() {
+      stopDeviceCamera();
+      document.getElementById('ai-diagnostic-modal').classList.add('hidden');
+    }
+
+    function handleAiModalBackdropClick(e) {
+      if (e.target.id === 'ai-diagnostic-modal') closeAiDiagnosticModal();
+    }
+
+    function handleGeminiKeyInput(val) {
+      appState.geminiApiKey = val.trim();
+      saveAppState();
+      syncAiModeBadge();
+    }
+
+    function syncAiModeBadge() {
+      const badge = document.getElementById('ai-mode-badge');
+      if (!badge) return;
+      if (appState.geminiApiKey && appState.geminiApiKey.length > 10) {
+        badge.textContent = 'Gemini API Ativa';
+        badge.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-600/15 text-blue-700 dark:text-blue-400 border border-blue-600/30';
+      } else {
+        badge.textContent = 'Diagnóstico Local Pronto';
+        badge.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-600/30';
+      }
+    }
+
+    function toggleApiKeyVisibility() {
+      const field = document.getElementById('gemini-key-field');
+      const icon = document.getElementById('api-eye-icon');
+      if (!field) return;
+      const nextType = field.type === 'password' ? 'text' : 'password';
+      field.type = nextType;
+      if (icon) icon.setAttribute('data-lucide', nextType === 'text' ? 'eye-off' : 'eye');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showAiErrorAlert(msg) {
+      const alertEl = document.getElementById('ai-error-alert');
+      alertEl.textContent = msg;
+      alertEl.classList.remove('hidden');
+    }
+
+    function hideAiErrorAlert() {
+      document.getElementById('ai-error-alert').classList.add('hidden');
+    }
+
+    async function openDeviceCamera() {
+      hideAiErrorAlert();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showAiErrorAlert('A câmera direta não está disponível neste navegador. Use "Escolher Foto" para enviar uma imagem.');
+        return;
+      }
+
+      stopDeviceCamera();
+
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: cameraFacing } },
+          audio: false
+        });
+        const videoEl = document.getElementById('live-camera-video');
+        videoEl.srcObject = mediaStream;
+        document.getElementById('active-camera-label').textContent =
+          cameraFacing === 'environment' ? 'Câmera Traseira' : 'Câmera Frontal';
+        document.getElementById('live-camera-container').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      } catch (_) {
+        showAiErrorAlert('Não foi possível acessar a câmera. Verifique a permissão do navegador ou use "Escolher Foto".');
+      }
+    }
+
+    function stopDeviceCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+      }
+      const videoEl = document.getElementById('live-camera-video');
+      if (videoEl) videoEl.srcObject = null;
+      const box = document.getElementById('live-camera-container');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function switchCameraFacing() {
+      cameraFacing = cameraFacing === 'environment' ? 'user' : 'environment';
+      await openDeviceCamera();
+    }
+
+    function capturePhotoFrame() {
+      const videoEl = document.getElementById('live-camera-video');
+      const canvas = document.getElementById('photo-capture-canvas');
+      if (!videoEl || !videoEl.videoWidth) {
+        showAiErrorAlert('Aguarde a imagem da câmera carregar antes de tirar a foto.');
+        return;
+      }
+
+      const maxDim = 1024;
+      const scale = Math.min(1, maxDim / Math.max(videoEl.videoWidth, videoEl.videoHeight));
+      canvas.width = Math.round(videoEl.videoWidth * scale);
+      canvas.height = Math.round(videoEl.videoHeight * scale);
+
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      loadPhotoFromDataUrl(dataUrl, 'image/jpeg');
+      stopDeviceCamera();
+    }
+
+    function handleGallerySelection(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      hideAiErrorAlert();
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.getElementById('photo-capture-canvas');
+          const maxDim = 1024;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+          loadPhotoFromDataUrl(canvas.toDataURL(mime, 0.85), mime);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadPhotoFromDataUrl(dataUrl, mime) {
+      photoMimeType = mime || 'image/jpeg';
+      const split = dataUrl.split(',');
+      photoBase64 = split.length > 1 ? split[1] : null;
+      document.getElementById('captured-image-el').src = dataUrl;
+      document.getElementById('captured-image-preview-box').classList.remove('hidden');
+    }
+
+    function clearCapturedPhoto() {
+      photoBase64 = null;
+      const input = document.getElementById('camera-gallery-input');
+      if (input) input.value = '';
+      document.getElementById('captured-image-el').src = '';
+      document.getElementById('captured-image-preview-box').classList.add('hidden');
+    }
+
+    function buildLocalSmartDiagnostic(guide, contextText) {
+      const combined = `${guide ? guide.title : ''} ${contextText}`.toLowerCase();
+
+      if (/tomada|pino|plugue|esquent|queim|nbr/i.test(combined)) {
+        return {
+          title: 'Inspeção e Troca de Tomada',
+          risk: 'Alto Risco Elétrico',
+          diagnosis: 'A foto ou relato indica possível folga nos bornes, desgaste no contato dos pinos ou aquecimento no ponto da tomada.',
+          safety: 'Desligue o disjuntor correspondente no quadro elétrico e confirme com a chave teste antes de encostar nos fios.',
+          steps: [
+            'Desligue o disjuntor do circuito e teste a tomada com a chave teste.',
+            'Solte o espelho e os parafusos, conferindo Fase, Neutro e Terra.',
+            'Aperte firmemente os parafusos dos bornes sem deixar cobre exposto, monte o espelho e religue o disjuntor.'
+          ]
+        };
+      }
+
+      if (/lâmpada|lampada|soquete|bocal|luz|pisc/i.test(combined)) {
+        return {
+          title: 'Inspeção de Lâmpada e Soquete',
+          risk: 'Risco Elétrico Moderado',
+          diagnosis: 'Falhas de iluminação costumam envolver lâmpada no fim da vida útil, encaixe incompleto ou contato baixo no fundo do soquete.',
+          safety: 'Desligue o interruptor e o disjuntor de luz e aguarde o resfriamento antes de tocar na peça.',
+          steps: [
+            'Desligue o interruptor e o disjuntor no quadro.',
+            'Gire a lâmpada pela base no sentido anti-horário; se necessário, erga levemente a lingueta central do soquete.',
+            'Rosqueie a lâmpada nova pela base e teste após religar o disjuntor.'
+          ]
+        };
+      }
+
+      if (/fio|fiação|fiacao|emenda|cabo|descasc|fita isolante/i.test(combined)) {
+        return {
+          title: 'Inspeção de Fiação e Emenda',
+          risk: 'Alto Risco Elétrico',
+          diagnosis: 'Condutores com capa danificada ou emendas frouxas exigem refazimento firme e isolação completa para evitar aquecimento e curto.',
+          safety: 'Nunca manuseie fios com energia ligada. Isole totalmente qualquer área de cobre visível.',
+          steps: [
+            'Desligue o disjuntor e confirme ausência de tensão com a chave teste.',
+            'Faça uma emenda firme (ou use conector adequado) e envolva com fita isolante sobrepondo o isolamento.',
+            'Acomode os cabos sem tensão mecânica, religue o disjuntor e verifique.'
+          ]
+        };
+      }
+
+      return {
+        title: 'Inspeção de Encanação e Vedação',
+        risk: 'Risco Hidráulico',
+        diagnosis: 'Gotejamento ou umidade em conexões hidráulicas geralmente ocorre por fita veda-rosca gasta, vedação ressecada ou aperto insuficiente.',
+        safety: 'Feche o registro da água e posicione um balde embaixo antes de desconectar válvulas, torneiras ou sifões.',
+        steps: [
+          'Feche o registro e abra a torneira para aliviar a pressão da água.',
+          'Solte a peça com cuidado, limpe resíduos antigos e aplique fita veda-rosca no sentido do aperto.',
+          'Monte a peça, abra o registro aos poucos e confira se não há vazamento.'
+        ]
+      };
+    }
+
+    async function runAiDiagnosis() {
+      hideAiErrorAlert();
+      const contextText = document.getElementById('ai-context-textarea').value.trim();
+      const guide = modalGuideId ? REPAIR_GUIDES.find(g => g.id === modalGuideId) : null;
+
+      if (!photoBase64 && !contextText) {
+        showAiErrorAlert('Tire uma foto, escolha uma imagem ou escreva o que você precisa reparar para gerar o diagnóstico.');
+        return;
+      }
+
+      const btn = document.getElementById('run-diagnostic-btn');
+      const btnLabel = document.getElementById('run-diagnostic-label');
+      btn.disabled = true;
+      btnLabel.textContent = 'Analisando...';
+
+      try {
+        let resultData = null;
+
+        if (appState.geminiApiKey && appState.geminiApiKey.length > 10) {
+          const systemInstruction = `Você é um assistente técnico prático de reparos domésticos no Brasil (Oficina 87 - Reparos em Casa).
+Analise a foto e a descrição do usuário e responda em JSON válido com exatamente estas chaves:
+{
+  "title": "Nome curto do reparo",
+  "risk": "Baixo Risco | Risco Elétrico Moderado | Alto Risco Elétrico | Risco Hidráulico",
+  "diagnosis": "Diagnóstico claro e objetivo em português do Brasil",
+  "safety": "Cuidados de segurança essenciais antes de começar",
+  "steps": ["passo 1", "passo 2", "passo 3"]
+}`;
+
+          const parts = [{
+            text: [
+              guide ? `Guia selecionado: ${guide.title}.` : 'Reparo doméstico em casa.',
+              contextText ? `Descrição do usuário: ${contextText}` : 'Analise a imagem e explique como fazer o reparo com segurança.'
+            ].join(' ')
+          }];
+
+          if (photoBase64) {
+            parts.push({
+              inlineData: {
+                mimeType: photoMimeType,
+                data: photoBase64
+              }
+            });
+          }
+
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(appState.geminiApiKey)}`;
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.3
+              }
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error(`Falha na consulta à API Gemini (${response.status}). Confira sua chave.`);
+          }
+
+          const json = await response.json();
+          const rawJson = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          resultData = JSON.parse(rawJson);
+        } else {
+          await new Promise(resolve => setTimeout(resolve, 420));
+          resultData = buildLocalSmartDiagnostic(guide, contextText);
+        }
+
+        latestAiGuidanceObj = {
+          title: resultData.title || 'Reparo Sugerido pela IA',
+          risk: resultData.risk || 'Atenção',
+          diagnosis: resultData.diagnosis || 'Diagnóstico concluído.',
+          safety: resultData.safety || 'Desligue o disjuntor ou feche o registro antes de iniciar.',
+          steps: Array.isArray(resultData.steps) && resultData.steps.length
+            ? resultData.steps
+            : ['Verifique a área com segurança e execute o reparo.']
+        };
+
+        renderAiResultPanel(latestAiGuidanceObj);
+      } catch (err) {
+        showAiErrorAlert(err.message || 'Não foi possível concluir a análise agora.');
+      } finally {
+        btn.disabled = false;
+        btnLabel.textContent = 'Gerar Diagnóstico e Passo a Passo';
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function renderAiResultPanel(res) {
+      document.getElementById('ai-result-risk-pill').textContent = res.risk;
+      document.getElementById('ai-result-diagnosis').textContent = res.diagnosis;
+      document.getElementById('ai-result-safety').textContent = res.safety;
+      document.getElementById('ai-result-steps').innerHTML = res.steps.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('ai-result-panel').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function addAiStepsToChecklist() {
+      if (!latestAiGuidanceObj || !latestAiGuidanceObj.steps.length) return;
+
+      appState.customChecklist.unshift({
+        id: `ai_${Date.now()}`,
+        title: latestAiGuidanceObj.title,
+        steps: [...latestAiGuidanceObj.steps],
+        done: []
+      });
+
+      saveAppState();
+      renderGuidesAccordion();
+      closeAiDiagnosticModal();
+    }
+
+    /* ========================================================================
+       7. INICIALIZAÇÃO DO APLICATIVO
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      applyColorTheme();
+
+      const keyInput = document.getElementById('gemini-key-field');
+      if (keyInput && appState.geminiApiKey) {
+        keyInput.value = appState.geminiApiKey;
+      }
+      syncAiModeBadge();
+      renderGuidesAccordion();
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
+```
